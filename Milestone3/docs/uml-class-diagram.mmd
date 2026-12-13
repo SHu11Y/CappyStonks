@@ -1,0 +1,136 @@
+classDiagram
+direction TB
+
+class Main {
+  -console : ConsoleInput
+  -manager : MarketDataManager
+  -analyzer : MarketAnalyzer
+  -watchlist : Watchlist
+  -aiAnalyst : AiStockAnalyst
+  +main(args)$ void
+}
+class ConsoleInput {
+  +readLine(prompt) String
+  +askDouble(prompt, default) double
+  +askDateRange(stock) LocalDate array
+  +parseDate(text)$ LocalDate
+}
+
+class MarketDataManager {
+  -stocks : Map~String, Stock~
+  -lastReport : LoadReport
+  +loadData(folder) LoadReport
+  +getStock(ticker) Stock
+  +getTickers() List~String~
+  +getAllStocks() List~Stock~
+  +getLastReport() LoadReport
+}
+class CsvRowParser {
+  +checkHeader(line) String
+  +parse(line) PriceRecord
+}
+class LoadReport {
+  +add(file, line, severity, msg)
+  +summary() String
+  +detailed() String
+  +getStocksLoaded() int
+  +getRowsRejected() int
+}
+class Stock {
+  -ticker : String
+  -records : List~PriceRecord~
+  -dailyChange : double array
+  +addRecord(r) void
+  +finalizeData() void
+  +lowerBound(date) int
+  +upperBound(date) int
+  +getRecordsBetween(start, end) List~PriceRecord~
+  +getDailyChangePercent(index) double
+  +getLatestChangePercent() double
+}
+class PriceRecord {
+  -date : LocalDate
+  -open : double
+  -high : double
+  -low : double
+  -close : double
+  -volume : long
+}
+
+class MarketAnalyzer {
+  +analyze(stock, start, end) Result
+}
+class Result {
+  +periodReturn : double
+  +highestClose : double
+  +lowestClose : double
+  +averageClose : double
+  +averageVolume : double
+  +bestDay : LocalDate
+  +worstDay : LocalDate
+  +dailyVolatility : double
+  +upDays : int
+  +downDays : int
+}
+class StockComparator {
+  +compare(stocks, start, end) void
+}
+class MarketScreener {
+  +buildRows(manager, start, end) List~Row~
+  +filter(rows, min, max, vol) List~Row~
+  +sort(rows, sortBy, asc) void
+}
+class Watchlist {
+  -tickers : Set~String~
+  +add(ticker) boolean
+  +remove(ticker) boolean
+  +display(manager) void
+}
+
+class AiStockAnalyst {
+  +analyze(result) String
+}
+class AnalysisPromptBuilder {
+  +INSTRUCTIONS$ String
+  +formatStatistics(result)$ String
+  +buildInput(result) String
+}
+class AiClient {
+  <<interface>>
+  +complete(instructions, input) String
+}
+class OpenAiClient {
+  -model : String
+  +isConfigured()$ boolean
+  +complete(instructions, input) String
+}
+class AiException
+
+Main --> ConsoleInput : reads input
+Main --> MarketDataManager
+Main --> MarketAnalyzer
+Main --> StockComparator
+Main --> MarketScreener
+Main --> Watchlist
+Main --> AiStockAnalyst
+
+MarketDataManager "1" *-- "0..*" Stock
+MarketDataManager ..> CsvRowParser : validates rows
+MarketDataManager ..> LoadReport : produces
+CsvRowParser ..> PriceRecord : creates
+Stock "1" *-- "0..*" PriceRecord
+
+MarketAnalyzer ..> Stock : queries
+MarketAnalyzer +-- Result
+MarketAnalyzer ..> Result : returns
+StockComparator ..> MarketAnalyzer
+MarketScreener ..> MarketAnalyzer
+MarketScreener ..> MarketDataManager
+Watchlist ..> MarketDataManager
+
+AiStockAnalyst --> AiClient
+AiStockAnalyst --> AnalysisPromptBuilder
+AiStockAnalyst ..> Result : explains
+AnalysisPromptBuilder ..> Result : formats
+OpenAiClient ..|> AiClient
+AiClient ..> AiException : throws
