@@ -23,7 +23,7 @@ public class MarketAnalyzer {
      * Analyzes the stock between start and end (inclusive). Returns null when there is no data in range.
      *
      * <p>Milestone 3 refactoring: one pass over the selected slice only. Daily percentage changes
-     * come from the values {@link Stock} precomputed at load time instead of re-scanning the whole
+     * come from the values  Stock precomputed at load time instead of re-scanning the whole
      * history for every analysis.</p>
      */
     public Result analyze(Stock stock, LocalDate start, LocalDate end) {

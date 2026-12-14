@@ -1,8 +1,8 @@
 /**
- * Milestone 3 - Option 1: AI Stock Analyst.
+ * Milestone 3, AI Stock Analyst.
  *
- * <p>The Java application calculates the statistics ({@link MarketAnalyzer}); this class only asks the
- * AI model to INTERPRET them. The AI never replaces a calculation.</p>
+ * <p>The Java application calculates the statistics with MarketAnalyzer. this class only asks the
+ * AI model to INTERPRET them. The AI will never replaces a calculation.</p>
  */
 public class AiStockAnalyst {
     private final AiClient client;

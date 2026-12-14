@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 
 /**
  * Validates and parses single CSV rows. Every rule lives here so the rest of the program can
- * trust that a {@link PriceRecord} it receives is well-formed.
+ * trust that a  PriceRecord it receives is well-formed.
  *
  * <p>Rules: exactly six non-empty fields; ISO date (yyyy-MM-dd) between 1900 and today;
  * plain decimal numbers only (no NaN, Infinity, exponents, or suffixes like "1.5d");

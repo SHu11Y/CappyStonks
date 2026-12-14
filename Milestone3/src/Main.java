@@ -226,7 +226,7 @@ public class Main {
             return;
         }
 
-        // Step 2: the AI interprets (never replaces) the calculations.
+        // Step 2: the AI interprets the calculations.
         if (aiAnalyst == null) aiAnalyst = new AiStockAnalyst(new OpenAiClient());
         System.out.println("Asking the AI model... (this can take a few seconds)");
         try {

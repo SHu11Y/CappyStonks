@@ -7,9 +7,9 @@ import java.util.List;
 /**
  * Stores a ticker symbol and its historical records.
  *
- * <p>Milestone 3 refactoring: once the records are loaded, {@link #finalizeData()} sorts them
+ * <p>Milestone 3 refactoring: once the records are loaded,  finalizeData() sorts them
  * and computes every day's percentage change <b>once</b>. Date-range queries use binary search
- * and daily changes are read back in O(1), so no caller has to rescan the whole history.</p>
+ * and daily changes are read back, so no caller has to rescan the whole history.</p>
  */
 public class Stock {
     private final String ticker;
@@ -89,7 +89,7 @@ public class Stock {
     }
 
     /**
-     * Percentage change of the close at {@code index} versus the previous available trading day.
+     * Percentage change of the close at  index versus the previous available trading day.
      * Returns NaN for index 0 (there is no previous day).
      */
     public double getDailyChangePercent(int index) {

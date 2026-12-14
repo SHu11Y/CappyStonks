@@ -4,13 +4,13 @@ import com.openai.models.responses.Response;
 import com.openai.models.responses.ResponseCreateParams;
 
 /**
- * {@link AiClient} backed by the official OpenAI Java library (Responses API).
+ * AiClient backed by the official OpenAI Java library (Responses API).
  * This is the ONLY class that imports com.openai.*.
  *
  * <p>Configuration (environment variables, so no secret is ever stored in the source code):
  * <ul>
- *   <li>{@code OPENAI_API_KEY} - required</li>
- *   <li>{@code OPENAI_MODEL} - optional, defaults to {@link #DEFAULT_MODEL}</li>
+ *   <li>OPENAI_API_KEY - required</li>
+ *   <li>OPENAI_MODEL - optional, defaults to DEFAULT_MODEL</li>
  * </ul></p>
  */
 public class OpenAiClient implements AiClient {

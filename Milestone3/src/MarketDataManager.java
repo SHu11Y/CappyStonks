@@ -16,8 +16,8 @@ import java.util.regex.Pattern;
 /**
  * Reads the CSV files and organizes stocks.
  *
- * <p>Milestone 3: loading is validated. Every file and row is checked (see {@link CsvRowParser}),
- * problems are collected in a {@link LoadReport} instead of being silently ignored, and a file is
+ * <p>Milestone 3: loading is validated. Every file and row is checked,
+ * problems are collected in a LoadReport instead of being silently ignored, and a file is
  * skipped entirely if too many of its rows are bad (partial data could give misleading results).</p>
  */
 public class MarketDataManager {

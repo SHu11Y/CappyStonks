@@ -4,7 +4,7 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.Scanner;
 
-/** Console input helpers (extracted from Main in Milestone 3 so Main only deals with menu logic). */
+/** Console input helpers */
 public class ConsoleInput {
     private static final DateTimeFormatter US_DATE =
             DateTimeFormatter.ofPattern("M/d/uuuu").withResolverStyle(ResolverStyle.STRICT);
@@ -39,7 +39,7 @@ public class ConsoleInput {
 
     /**
      * Asks for a start and end date. Enter = earliest / latest. Returns null on invalid input.
-     * When {@code s} is null (market-wide screens) the full range is unlimited.
+     * When is null (market-wide screens) the full range is unlimited.
      */
     public LocalDate[] askDateRange(Stock s) {
         LocalDate minDate = LocalDate.MIN, maxDate = LocalDate.MAX;

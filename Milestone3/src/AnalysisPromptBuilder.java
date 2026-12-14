@@ -1,5 +1,5 @@
 /**
- * Turns the statistics calculated by {@link MarketAnalyzer} into the text sent to the AI model.
+ * Turns the statistics calculated by  MarketAnalyzer into the text sent to the AI model.
  * Keeping this in its own class makes "what information is provided to the AI" easy to see and change.
  */
 public class AnalysisPromptBuilder {
